@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:finanz/widgets/top_bar.dart';
-import 'package:finanz/widgets/course_card.dart';
+import 'package:finanz/widgets/home/courses_section.dart';
 import 'package:finanz/services/course_service.dart';
 
 class AcademyScreen extends StatelessWidget {
@@ -28,10 +28,7 @@ class AcademyScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
-            ..._courseService.getActiveCourses().map((course) => CourseCard(
-                  title: course.title,
-                  progress: course.progress,
-                )),
+            CoursesSection(courses: _courseService.getActiveCourses()),
             const Padding(
               padding: EdgeInsets.all(16.0),
               child: Text(
@@ -39,10 +36,7 @@ class AcademyScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
-            ..._courseService.getRecommendedCourses().map((course) => CourseCard(
-                  title: course.title,
-                  progress: course.progress,
-                )),
+            CoursesSection(courses: _courseService.getRecommendedCourses()),
           ],
         ),
       ),
