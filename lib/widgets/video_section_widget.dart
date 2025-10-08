@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:finanz/models/app_data.dart';
+import 'package:finanz/models/video.dart';
 import 'package:finanz/widgets/video_card.dart';
 
 class VideoSectionWidget extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:finanz/models/app_data.dart';
+import 'package:finanz/models/course.dart';
 import 'package:finanz/services/course_service.dart';
 import 'package:finanz/services/user_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

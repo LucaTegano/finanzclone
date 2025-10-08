@@ -1,15 +1,13 @@
-import 'package:finanz/models/app_data.dart';
-
 class UserService {
   String getUserName() {
-    return AppData.userName;
+    return 'Andrea';
   }
 
   int getUserLives() {
-    return AppData.userLives;
+    return 5;
   }
 
   int getUserKiwiPoints() {
-    return AppData.userKiwiPoints;
+    return 120;
   }
 }

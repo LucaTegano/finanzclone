@@ -1,3 +1,4 @@
+import 'package:finanz/screens/account_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:finanz/services/user_service.dart';
 
@@ -57,9 +58,17 @@ class TopBar extends StatelessWidget {
           const SizedBox(width: 12), // Spacing between items
 
           // The user account icon remains unchanged
-          const CircleAvatar(
-            backgroundColor: Color.fromARGB(255, 233, 233, 233),
-            child: Icon(Icons.person_outline, color: Color.fromARGB(255, 0, 0, 0)),
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AccountScreen()),
+              );
+            },
+            child: const CircleAvatar(
+              backgroundColor: Color.fromARGB(255, 233, 233, 233),
+              child: Icon(Icons.person_outline, color: Color.fromARGB(255, 0, 0, 0)),
+            ),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:finanz/models/course.dart';
 import 'package:finanz/providers/home_screen_provider.dart';
 import 'package:finanz/widgets/home/courses_section.dart';
 import 'package:finanz/widgets/home/courses_section_skeleton.dart';
@@ -9,7 +10,6 @@ import 'package:finanz/widgets/home/stories_section_skeleton.dart';
 import 'package:finanz/widgets/home/subscribe_button.dart';
 import 'package:flutter/material.dart';
 import 'package:finanz/widgets/top_bar.dart';
-import 'package:finanz/models/app_data.dart';
 import 'package:finanz/widgets/course_card.dart';
 import 'package:finanz/widgets/home/course_card_skeleton.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
