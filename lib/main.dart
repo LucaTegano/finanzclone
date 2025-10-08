@@ -4,6 +4,7 @@ import 'package:finanz/screens/academy_screen.dart';
 import 'package:finanz/screens/ai_screen.dart';
 import 'package:finanz/screens/corsi_screen.dart';
 import 'package:finanz/screens/shopping_screen.dart';
+import 'package:finanz/screens/splash_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 void main() {
   runApp(const ProviderScope(child: FinanzApp()));
@@ -33,7 +34,7 @@ class FinanzApp extends StatelessWidget {
           
         ),
       ),
-      home: const MainScreen(),
+      home: const SplashScreen(),
     );
   }
 }
