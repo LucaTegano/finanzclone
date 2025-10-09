@@ -1,8 +1,9 @@
 import 'package:finanz/models/video.dart';
 import 'package:finanz/models/video_section.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class VideoService {
-  static final List<VideoSection> _videoSections = [
+  final List<VideoSection> _videoSections = [
     VideoSection(
       title: '💸 Primo investimento',
       videos: [
@@ -108,3 +109,8 @@ class VideoService {
     return _videoSections;
   }
 }
+
+// Provide VideoService as a singleton
+final videoServiceProvider = Provider<VideoService>((ref) {
+  return VideoService();
+});

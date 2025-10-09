@@ -1,3 +1,5 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 class UserService {
   String getUserName() {
     return 'Andrea';
@@ -11,3 +13,8 @@ class UserService {
     return 120;
   }
 }
+
+// Provide UserService as a singleton
+final userServiceProvider = Provider<UserService>((ref) {
+  return UserService();
+});
