@@ -4,13 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:finanz/widgets/top_bar.dart';
 import 'package:finanz/services/video_service.dart';
 import 'package:finanz/widgets/video_section_widget.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class CorsiScreen extends StatelessWidget {
+class CorsiScreen extends ConsumerWidget {
   const CorsiScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final VideoService _videoService = VideoService();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final videoService = ref.read(videoServiceProvider);
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
@@ -29,7 +30,7 @@ class CorsiScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
               ),
             ),
-            ..._videoService.getVideoSections().map((section) {
+            ...videoService.getVideoSections().map((section) {
               return VideoSectionWidget(
                 title: section.title,
                 videos: section.videos,
