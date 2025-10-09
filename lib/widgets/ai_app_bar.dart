@@ -8,13 +8,13 @@ class AiAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       elevation: 0,
-      backgroundColor: Colors.white,
+      // The background color will come from the AppBarTheme in AppTheme
       automaticallyImplyLeading: false,
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            icon: const Icon(Icons.history, color: Colors.black),
+            icon: const Icon(Icons.history), // Color will be handled by theme
             onPressed: () {
               // TODO: Implement history functionality
             },
@@ -51,7 +51,7 @@ class AiAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.chat_bubble_outline, color: Colors.black),
+            icon: const Icon(Icons.chat_bubble_outline), // Color will be handled by theme
             onPressed: () {
               // TODO: Implement new chat functionality
             },

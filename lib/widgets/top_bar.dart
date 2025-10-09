@@ -8,25 +8,29 @@ class TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final UserService _userService = UserService();
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
+    return Container(
+      color: Theme.of(context).canvasColor,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
           // Container for 'lives'
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
             decoration: BoxDecoration(
-              // Creates the black border
-              border: Border.all(color: Colors.black, width: 1.5),
-              // Creates the rounded corners
+              border: Border.all(
+                color: Theme.of(context).dividerColor,
+                width: 1.5,
+              ),
               borderRadius: BorderRadius.circular(20.0),
+              color: Theme.of(context).cardColor,
             ),
             child: Row(
               children: [
                 Text(
                   _userService.getUserLives().toString(),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(width: 4),
                 const Text('❤️', style: TextStyle(fontSize: 24)),
@@ -40,14 +44,18 @@ class TopBar extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.black, width: 1.5),
+              border: Border.all(
+                color: Theme.of(context).dividerColor,
+                width: 1.5,
+              ),
               borderRadius: BorderRadius.circular(20.0),
+              color: Theme.of(context).cardColor,
             ),
             child: Row(
               children: [
                 Text(
                   _userService.getUserKiwiPoints().toString(),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(width: 4),
                 const Text('🥝', style: TextStyle(fontSize: 24)),
@@ -57,7 +65,7 @@ class TopBar extends StatelessWidget {
 
           const SizedBox(width: 12), // Spacing between items
 
-          // The user account icon remains unchanged
+          // The user account icon
           GestureDetector(
             onTap: () {
               Navigator.push(
@@ -65,13 +73,17 @@ class TopBar extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => const AccountScreen()),
               );
             },
-            child: const CircleAvatar(
-              backgroundColor: Color.fromARGB(255, 233, 233, 233),
-              child: Icon(Icons.person_outline, color: Color.fromARGB(255, 0, 0, 0)),
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context).cardColor,
+              child: Icon(
+                Icons.person_outline,
+                color: Theme.of(context).iconTheme.color,
+              ),
             ),
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 }
