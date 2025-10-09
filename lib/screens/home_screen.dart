@@ -26,6 +26,7 @@ class HomeScreen extends ConsumerWidget {
         elevation: 0,
         backgroundColor: Colors.white,
         automaticallyImplyLeading: false, // Prevents default back button
+        titleSpacing: 0.0, 
         title: const TopBar(),
       ),
       body: SafeArea(
@@ -40,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
                   CourseCardSkeleton(height: 240),
                   SectionTitle(title: 'Potrebbe interessarti'),
                   CoursesSectionSkeleton(),
-                  SizedBox(height: 80), // Space for the button
+                  SizedBox(height: 80), 
                 ],
               ),
               error: (err, stack) => Center(child: Text('Error: $err')),
@@ -61,7 +62,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SectionTitle(title: 'Potrebbe interessarti'),
                     CoursesSection(courses: otherCourses),
-                    const SizedBox(height: 80), // Space for the button
+                    const SizedBox(height: 80),
                   ],
                 );
               },
