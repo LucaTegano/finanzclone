@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:finanz/widgets/top_bar.dart';
 import 'package:finanz/widgets/home/courses_section.dart';
 import 'package:finanz/services/course_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class AcademyScreen extends StatelessWidget {
+class AcademyScreen extends ConsumerWidget {
   const AcademyScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final CourseService _courseService = CourseService();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final courseService = ref.read(courseServiceProvider);
     return Scaffold(
       //  AppBar for consistency 
       appBar: AppBar(
@@ -35,7 +36,7 @@ class AcademyScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
-            CoursesSection(courses: _courseService.getActiveCourses()),
+            CoursesSection(courses: courseService.getActiveCourses()),
             const Padding(
               padding: EdgeInsets.fromLTRB(16.0, 24.0, 16.0, 8.0),
               child: Text(
@@ -43,7 +44,7 @@ class AcademyScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
-            CoursesSection(courses: _courseService.getRecommendedCourses()),
+            CoursesSection(courses: courseService.getRecommendedCourses()),
           ],
         ),
       ),
