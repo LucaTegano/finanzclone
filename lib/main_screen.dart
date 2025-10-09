@@ -4,16 +4,11 @@ import 'package:finanz/screens/corsi_screen.dart';
 import 'package:finanz/screens/home_screen.dart';
 import 'package:finanz/screens/shopping_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:finanz/providers/main_screen_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends ConsumerWidget {
   const MainScreen({super.key});
-
-  @override
-  State<MainScreen> createState() => _MainScreenState();
-}
-
-class _MainScreenState extends State<MainScreen> {
-  int _selectedIndex = 0;
 
   static const List<Widget> _widgetOptions = <Widget>[
     HomeScreen(),
@@ -23,13 +18,9 @@ class _MainScreenState extends State<MainScreen> {
     ShoppingScreen(),
   ];
 
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
-  BottomNavigationBarItem _buildNavItem(IconData icon, int index) {
+  BottomNavigationBarItem _buildNavItem(IconData icon, int index, WidgetRef ref) {
+    final selectedIndex = ref.watch(mainScreenSelectedIndexProvider);
+    
     // AI Screen (index 2) always has the gradient
     if (index == 2) {
       return BottomNavigationBarItem(
@@ -53,7 +44,7 @@ class _MainScreenState extends State<MainScreen> {
     }
 
     // Other screens
-    bool isSelected = _selectedIndex == index;
+    bool isSelected = selectedIndex == index;
     return BottomNavigationBarItem(
       icon: isSelected
           ? Container(
@@ -70,21 +61,27 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedIndex = ref.watch(mainScreenSelectedIndexProvider);
+
+    void _onItemTapped(int index) {
+      ref.read(mainScreenSelectedIndexProvider.notifier).state = index;
+    }
+
     return Scaffold(
-      body: _widgetOptions.elementAt(_selectedIndex),
+      body: _widgetOptions.elementAt(selectedIndex),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
+        currentIndex: selectedIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         items: [
-          _buildNavItem(Icons.home_outlined, 0),
-          _buildNavItem(Icons.book_outlined, 1),
-          _buildNavItem(Icons.auto_awesome, 2),
-          _buildNavItem(Icons.video_collection_outlined, 3),
-          _buildNavItem(Icons.shopping_cart_outlined, 4),
+          _buildNavItem(Icons.home_outlined, 0, ref),
+          _buildNavItem(Icons.book_outlined, 1, ref),
+          _buildNavItem(Icons.auto_awesome, 2, ref),
+          _buildNavItem(Icons.video_collection_outlined, 3, ref),
+          _buildNavItem(Icons.shopping_cart_outlined, 4, ref),
         ],
       ),
     );

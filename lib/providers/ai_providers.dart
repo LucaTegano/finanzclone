@@ -17,9 +17,9 @@ class AiState {
 }
 
 class AiNotifier extends StateNotifier<AiState> {
-  final AiService _aiService = AiService();
+  final AiService _aiService;
 
-  AiNotifier() : super(AiState(messages: []));
+  AiNotifier(this._aiService) : super(AiState(messages: []));
 
   Future<void> sendMessage(String message) async {
     state = state.copyWith(isLoading: true, messages: [...state.messages, message]);
@@ -31,5 +31,6 @@ class AiNotifier extends StateNotifier<AiState> {
 }
 
 final aiProvider = StateNotifierProvider<AiNotifier, AiState>((ref) {
-  return AiNotifier();
+  final aiService = ref.read(aiServiceProvider);
+  return AiNotifier(aiService);
 });

@@ -4,8 +4,8 @@ import 'package:finanz/services/user_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final homeScreenDataProvider = FutureProvider<Map<String, dynamic>>((ref) async {
-  final courseService = CourseService();
-  final userService = UserService();
+  final courseService = ref.read(courseServiceProvider);
+  final userService = ref.read(userServiceProvider);
 
   // Simulate network delay
   await Future.delayed(const Duration(seconds: 2));
